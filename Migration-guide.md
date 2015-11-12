@@ -3,7 +3,7 @@ Migration guide
 
 Please refer to each individual version step when migrating to a newer SDK. .x release typically require a small update such as changed manifest definitions, while .x.x releases may rename or move a method or constant too.
 
-The [main integration document](https://github.com/ezeeworld/B4S-Android/blob/master/README.md) always describes the most up-to-date integration requirements.
+The [[main integration document|Integration-guide]] always describes the most up-to-date integration requirements.
 
 ## Upgrade to 1.5.4
 
