@@ -1,4 +1,4 @@
-B4S-Android-SDK
+BeaconForStore Android SDK
 ===============
 
 - [[Integration guide|Integration-guide]]
