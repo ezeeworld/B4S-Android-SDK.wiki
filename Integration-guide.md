@@ -21,7 +21,7 @@ and in the `Application` instance (here `SampleApp`) `onCreate` method call `ini
 
    ```java
      B4SSettings settings = B4SSettings.init(this, "MY-APP-ID");
-     settings.setShouldEnforceBluetooth(true); // Turn on Bluetooth when required for background scanning (true by default)
+     settings.setShouldEnforceBluetooth(false); // When set to true, Bluetooth is automatically turned ON on application launch
      MonitoringManager.ensureMonitoringService(this);
    ```
 
