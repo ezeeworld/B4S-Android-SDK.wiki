@@ -5,6 +5,10 @@ Please refer to each individual version step when migrating to a newer SDK. .x r
 
 The [[main integration document|Integration-guide]] always describes the most up-to-date integration requirements.
 
+## Upgrade to 1.8.2
+
+No changes required.
+
 ## Upgrade to 1.8.1
 
 The deep linking strategy can now optionally be changed. While the default delivery to the launcher Activity in a new task remains unchanged, three strategies are now available:
