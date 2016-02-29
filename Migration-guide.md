@@ -7,7 +7,7 @@ The [[main integration document|Integration-guide]] always describes the most up
 
 ## Upgrade to 1.8.3
 
-No code changes required. The minimum SDK level is not set to 10, so applications targeting Android 2.3 can include the library without the need to an `overrideLibrary` attribute in their `<uses-sdk />` manifest declaration.
+No code changes required. The minimum SDK level is now set to 10, so applications targeting Android 2.3 can include the library without the need to an `overrideLibrary` attribute in their `<uses-sdk />` manifest declaration.
 
 ## Upgrade to 1.8.2
 
