@@ -10,7 +10,6 @@ The SDK is distributed in .AAR format, which includes metadata such as definitio
 ```groovy
 allprojects {
     repositories {
-        jcenter()
         flatDir {
             dirs 'libs'
         }
