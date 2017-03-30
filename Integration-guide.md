@@ -3,7 +3,6 @@
 Choose the appropriate installation guide for your build system before continuing with the integration:
 
 - [[Installation with Gradle|Installation-with-Gradle]]
-- [[Installation with Eclipse/Ant|Installation-with-Eclipse-Ant]]
 
 ## Configuration of the SDK
 
