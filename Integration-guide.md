@@ -101,13 +101,13 @@ When you configure to use `DeepLinkStyle.BroadcastReceiver` deep links, the appl
 The `DeepLinkReceiver` can, in its simplest form, simply relay the broadcasts to some other Activity:
 
 ```java
-public class DeepLinkReceiver extends BroadcastReceiver {
-   @Override
-   public void onReceive(Context context, Intent intent) {
-      intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK); // Required as no Activity context is available
-      context.startActivity(intent);
-   }
-}
+    public class DeepLinkReceiver extends BroadcastReceiver {
+       @Override
+       public void onReceive(Context context, Intent intent) {
+          intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK); // Required as no Activity context is available
+          context.startActivity(intent);
+       }
+    }
 ```
 
 Deep link `Intent`s contain a bundle of extras to respond appropriately:
@@ -142,12 +142,12 @@ Icons, icon background colour and vibration can be customised on notifications.
 ## Dynamic notifications customisation
 You have the possibility to let your code modify every notification before they are display to the use.
 In order to achieve this, you had to :
-# Add the NotificationService.NotificationModifier interface to the class which will be responsible of the notifications customisation.
-# Register the previous class with 
+* Add the NotificationService.NotificationModifier interface to the class which will be responsible of the notifications customisation.
+* Register the previous class with 
 ```java
-NotificationService.registerNotificationModifier(this);
+    NotificationService.registerNotificationModifier(this);
 ```
-# Implements the two methods :
+* Implements the two methods :
 ```java
     public String modifyNotificationTitle(Bundle extras) {
         
@@ -157,6 +157,7 @@ NotificationService.registerNotificationModifier(this);
         
     }
 ```
+The string returned by these methods will be respectively the modified title and message of the notification. You can even modify the notification properties of the notifications.
 
 ## Android 6
 
