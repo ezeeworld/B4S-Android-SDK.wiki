@@ -7,24 +7,38 @@ Choose the appropriate installation guide for your build system before continuin
 
 ## Configuration of the SDK
 
-After installation via Gradle/.AAR files or Eclipse/.JAR files, continue with the configuration of the SDK.
+After installation via Gradle/.AAR files, continue with the configuration of the SDK.
 
+Starting with 2.2.0, the initialisation process changed a little bit. The previous initialisation scheme is still available but is now deprecated. 
 The B4S SDK require initialization of the library with the unique application ID (provided by Ezeeworld). It is strongly recommended to do so in the application object. If no `Application` is yet defined, add it in your `AndroidManifest.xml`, for example:
 
    ```xml
    <application
       android:name="com.ezeeworld.b4s.android.sdk.sample.SampleApp"
       android:label="@string/app_name" >
+      ...
+      <meta-data android:name="by.neer.sdk.APP_ID" android:value="MY-APP-ID" />
+      ...
+   </application>
    ```
+
+And replace `MY-APP-ID` with your unique application ID.
 
 and in the `Application` instance (here `SampleApp`) `onCreate` method call `init` and make sure the monitoring service runs upon the first app start. Replace `MY-APP-ID` with your unique application ID.
 
    ```java
-      B4SSettings settings = B4SSettings.init(this, "MY-APP-ID");
+      B4SSettings settings = B4SSettings.init(this);
       MonitoringManager.ensureMonitoringService(this);
    ```
 
-   
+### Prevent your application from mock locations
+
+On Android, some applications (like Lockito) can generate mock locations (typically for debuting purpose). By default, mock locations are authorised by the Neer.by SDK. You can disable them with the following code :
+
+   ```java
+      B4SSettings.get().setDiscardMockLocations(true);
+   ```
+
 ### Application tagging
 
 You can tag your application with the B4S SDK. You can set two values: The first parameter is the event descriptor and the second the user data associated to the event.
@@ -47,27 +61,17 @@ You can even set your own data dictionary.
 
 To enable support for push messages via the Google Cloud Messaging and B4S servers, call set on the `B4SSettings` instance returned by `B4SSettings.init()` (or use `B4SSettings.get()`). By supplying the GCM Sender ID this way, push messaging support will be enabled. While the token registration is fully managed, you **do** need to call this every time (typically in your `Application` object, right after `init()`).
 
-You can retrieve the required Sender ID from the [Google Developer Console](https://console.developers.google.com/). You also need to note the Server API Key and (let us) register it in the B4S backoffice.
+You can retrieve the required Sender ID from the [Google Firebase Console](https://console.firebase.google.com).
+You also need to note the Legacy Server Key and register it in the B4S backoffice (in your Application setting).
 
 ### Customer data
 
 B4S can relate beacon interactions to individual customers. Supplying the customer details is typically done on startup and/or after a user signed in to his/her account. In these cases you can update te SDK with this customer data (which is persisted; no need to call every time).
 
    ```java
-   // Still need to set the customer details
-   settings.storeCustomerFields(
-      "ClientReference#", 
-      "UserID", 
-      InteractionsApi.B4SGENDER_FEMALE, 
-      "LastName", 
-      "FirstName", 
-      "Email", 
-      "Phone", 
-      "Address", 
-      "City", 
-      "Country", 
-      "Zipcode", 
-      35); // Age
+   B4SUserProperty.get().store(B4SUserProperty.USER_FIRST_NAME, "Jean-Michel");
+   B4SUserProperty.get().store(B4SUserProperty.USER_LAST_NAME, "Bécatresse");
+   B4SUserProperty.get().store(B4SUserProperty.USER_GENDER, B4SUserProperty.Gender.Male);
    ```
 
 ### Deep linking
@@ -109,7 +113,9 @@ public class DeepLinkReceiver extends BroadcastReceiver {
 Deep link `Intent`s contain a bundle of extras to respond appropriately:
 
 - `NotificationService.INTENT_SHOW` - (int) Hash code of the interaction that was matched
-- `NotificationService.INTENT_INTERACTION` - (String) Unique ID of the interaction that was matched
+- `NotificationService.INTENT_INTERACTION` - (String) Name interaction that was matched
+- `NotificationService.INTENT_CAMPAIGNNAME` - (String) Name of the campaign the matched interaction belongs to
+- `NotificationService.INTENT_INTERACTIONNAME` - (String) Unique ID of the interaction that was matched
 - `NotificationService.INTENT_TITLE` - (String) Message title, defaults to interaction name if no custom title was supplied
 - `NotificationService.INTENT_MESSAGE` - (String) Message, in which customer name, beacon name, shop name, etc. were already substituted
 - `NotificationService.INTENT_SHOPNAME` - (String) Name of the interaction's shop
@@ -118,19 +124,20 @@ Deep link `Intent`s contain a bundle of extras to respond appropriately:
 - `NotificationService.INTENT_ACTIONID` - (String) The free-form string with the campaign action id set as deep link reference
 - `NotificationService.INTENT_BEACONNAME` - (String) Name of the matched beacon as configured in the SDK
 - `NotificationService.INTENT_BEACONID` - (IBeaconID) Beacon identification, including technical name (B4S:XXXX:XXXX), UDID, major and minor
+- `NotificationService.INTENT_BEACONCLIENTREF` - (String) The free-form string set on the beacon as client reference
 - `NotificationService.INTENT_DISTANCE` - (double) Distance estimate in meters
+- `NotificationService.INTENT_SHOPLATITUDE` - (double) Latitude of the shop associated to the notification
+- `NotificationService.INTENT_SHOPLONGITUDE` - (double) Longitude of the shop associated to the notification
 
-### Alert for requirements
-
-If so desired, the SDK can generate alerts when the requirements for beacon scanning are not met. These include prompts to install the Play Services (with link to the Play Store), enable Bluetooth (with button to enable directly) and enable Location Services. Each of these show the platform default popup message. The frequency can be controlled in three ways based on the number of application launches: the number of launches skip before prompting, the interval between alerts and the maximum alerts to show. For example:
+## Notifications customisation
+Icons, icon background colour and vibration can be customised on notifications.
 
 ```java
-   B4SAlertBehaviours.get().warnForBluetooth(true, 1, 2, 0); // Skip first time, then every other app launch
-   B4SAlertBehaviours.get().warnForGeolocation(true, 0, 1, 2); // Max 2 times
-   B4SAlertBehaviours.get().warnForPlayServices(true, 0, 0, 0); // One time only warning
+   B4SSettings.get().setNotificationBackgroundColor(0xff111111);
+   B4SSettings.get().setCustomNotificationSmallIcon(R.drawable.ic_notifsmall);
+   B4SSettings.get().setCustomNotificationLargeIcon(R.drawable.ic_notiflarge);
+   B4SSettings.get().setShouldVibrateOnNotification(true);
 ```
-
-It is recommended to call these from the `Application`'s 'onCreate` method, but always after the SDK initialisation.
 
 ## Android 6
 
