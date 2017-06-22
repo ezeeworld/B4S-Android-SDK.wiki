@@ -1,3 +1,5 @@
+# The following documentation is deprecated: intergration to Eclipse projects is no longer supported
+
 For the full requirements and configuration, please see the [[Integration Guide|Integration-guide]].
 
 ## Requirements
